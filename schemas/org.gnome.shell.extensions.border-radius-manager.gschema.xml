@@ -4,87 +4,44 @@
     id="org.gnome.shell.extensions.border-radius-manager"
     path="/org/gnome/shell/extensions/border-radius-manager/"
   >
-
-    <key name="settings-version" type="u">
-      <!-- This gets set to the correct value when preferences are migrated -->
-      <default>0</default>
-    </key>
-
-    <key name="blacklist" type="as">
-      <default>[]</default>
-      <summary>window here will not be rounded</summary>
-      <description>
-        The contents of the list represent the instance part of the window's
-        `WM_CLASS`, as same as the output of `xprop WM_CLASS|cut -d \" -f 2`
-      </description>
-    </key>
-
-    <key name="skip-libadwaita-app" type="b">
-      <summary>Skip Libadwaita applications</summary>
-      <default>true</default>
-    </key>
-
-    <key name="skip-libhandy-app" type="b">
-      <summary>Skip LibHandy applications</summary>
-      <default>false</default>
+    <key name="corner-radius" type="u">
+      <range min="0" max="64"/>
+      <default>12</default>
+      <summary>Corner radius of application windows</summary>
     </key>
 
     <key name="border-width" type="i">
-      <summary>Border width for rounded corners window</summary>
-      <range min="-40" max="40"/>
+      <range min="0" max="40"/>
       <default>0</default>
+      <summary>Border width</summary>
     </key>
 
-    <key name="global-rounded-corner-settings" type="a{sv}">
-      <summary>Global rounded corners settings for all windows</summary>
-      <default>
-        <!--
-          GLib.Variant is express as <type_name, value> in GSettings, but '<' and '>'
-          is used to close tag in xml, so we have to use '&lt;' and '&rt;' when we
-          want to set default value to Variant type.
-        -->
-        {
-          'padding': &lt;{
-            'left': &lt;uint32 1&gt;,
-            'right': &lt;uint32 1&gt;,
-            'top': &lt;uint32 1&gt;,
-            'bottom': &lt;uint32 1&gt;
-          }&gt;,
-          'borderRadius': &lt;uint32 12&gt;,
-          'smoothing': &lt;0&gt;,
-          'borderColor': &lt;[0.5, 0.5, 0.5, 1.0]&gt;,
-          'enabled': &lt;true&gt;
-        }
-      </default>
+    <key name="corner-smoothing" type="d">
+      <range min="0" max="1"/>
+      <default>0</default>
+      <summary>Corner smoothing</summary>
+      <description>0 draws circular corners; higher values draw smoother, squircle-like corners</description>
     </key>
 
-    <key name="custom-rounded-corner-settings" type="a{sv}">
-      <summary>A directory to setup custom paddings for special windows</summary>
+    <key name="border-accent" type="b">
+      <default>false</default>
+      <summary>Use the accent color for the border</summary>
+      <description>When true, the border uses the system accent color instead of the border color</description>
+    </key>
+
+    <key name="border-color" type="(dddd)">
+      <default>(0.5, 0.5, 0.5, 1.0)</default>
+      <summary>Border color as (red, green, blue, alpha)</summary>
+    </key>
+
+    <key name="padding" type="(uuuu)">
+      <default>(0, 0, 0, 0)</default>
+      <summary>Pixels trimmed from each side as (top, right, bottom, left)</summary>
+    </key>
+
+    <key name="custom-padding" type="a{s(uuuu)}">
       <default>{}</default>
-    </key>
-
-    <key name="enable-preferences-entry" type="b">
-      <default>false</default>
-    </key>
-
-    <key name="border-mode" type="s">
-      <choices>
-        <choice value="paint"/>
-        <choice value="cut"/>
-      </choices>
-      <default>'paint'</default>
-      <summary>Border mode</summary>
-      <description>paint draws the border with the border color; cut trims the window to the border's shape (negative widths are ignored)</description>
-    </key>
-
-    <key name="round-shell-elements" type="b">
-      <default>false</default>
-      <summary>Use the window corner radius for GNOME Shell elements</summary>
-    </key>
-
-    <key name="round-circular-elements" type="b">
-      <default>false</default>
-      <summary>Also apply the radius to circular Shell elements</summary>
+      <summary>Per-application paddings, keyed by the window's WM_CLASS instance</summary>
     </key>
   </schema>
 </schemalist>

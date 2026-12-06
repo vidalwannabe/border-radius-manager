@@ -1,19 +1,28 @@
 # Border Radius Manager
 
-GNOME Shell extension (GNOME 48) to control rounded corners everywhere in the desktop with a single radius.
+GNOME Shell extension (GNOME 48) that rounds the corners of application windows.
 
-- **General** tab:
-  - **Corner radius** and **corner smoothing** for application windows.
-  - **Round shell elements**: uses the same radius for menus, top bar buttons, calendar, notifications, dialogs, OSD, dash, Alt+Tab, overview search and the quick settings menu.
-  - **Round circular elements**: also applies it to elements that are circles by design (round buttons, switches, the calendar's today mark).
-  - **Border width**, **border mode** and **border color**. *Paint* draws the border with the chosen color; *Cut* trims the window to the border's shape instead (negative widths are ignored, and the shadow follows the trimmed window).
-  - **Paddings** to trim specific sides of windows.
-  - **Backup**: export and import every setting (including custom corners and the blacklist) as JSON, or reset everything.
-- **Custom** tab: per-application overrides.
-- **Blacklist** tab: applications that are never rounded.
+## Features
 
-Rounded windows get a shadow that matches GNOME's own; maximized and fullscreen windows keep square corners.
+- **Corner radius** and **corner smoothing** for squircle-like corners.
+- **Border** drawn inside the window, with its own width and color, or the system accent color.
+- **Padding** trimmed from every side of windows, and per-application paddings: type a WM_CLASS or click a window to pick it.
+- **Shadows** like libadwaita's, focused and unfocused.
+- Maximized and fullscreen windows keep square corners.
 
-Inspired by and built on [Rounded Window Corners Reborn](https://github.com/flexagoon/rounded-window-corners) by flexagoon, a fork of the original [Rounded Window Corners](https://github.com/yilozt/rounded-window-corners) by yilozt.
+## Credits and license
 
-Licensed under the GPL-3.0 (see COPYING).
+Inspired by [Rounded Window Corners Reborn](https://github.com/flexagoon/rounded-window-corners) by flexagoon, a fork of [Rounded Window Corners](https://github.com/yilozt/rounded-window-corners) by yilozt. Licensed under the GPL-3.0 (see COPYING).
+
+## Install from source
+
+```bash
+git clone https://github.com/vidalwannabe/border-radius-manager.git ~/.local/share/gnome-shell/extensions/border-radius-manager@vidalwannabe.github.io
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/border-radius-manager@vidalwannabe.github.io/schemas
+```
+
+Log out and back in, then enable it in Extensions or with:
+
+```bash
+gnome-extensions enable border-radius-manager@vidalwannabe.github.io
+```
